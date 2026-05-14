@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higher Card</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:30px;
+}
+.card{
+width:140px;
+height:190px;
+border-radius:15px;
+border:3px solid white;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+margin:20px;
+background:white;
+color:black;
+font-weight:bold;
+}
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+.score{
+font-size:22px;
+margin:20px;
+}
+</style>
+</head>
+<body>
+<h1>Higher Card</h1>
+<p>Кто вытянет карту выше — получает очко</p>
+
+<div>
+<div id="playerCard" class="card">?</div>
+<div id="botCard" class="card">?</div>
+</div>
+
+<div class="score">
+Игрок: <span id="playerScore">0</span>
+ | Компьютер: <span id="botScore">0</span>
+</div>
+
+<h2 id="result">Нажми кнопку</h2>
+<button id="playBtn">Вытянуть карты</button>
+
+<hr>
+<h2>Рулетка очков</h2>
+<p>Нажми «Стоп» вовремя и получи случайные очки</p>
+<h1 id="roulette">0</h1>
+<button id="spinBtn">Старт</button>
+<button id="stopBtn">Стоп</button>
+<h3 id="rouletteResult"></h3>
+
+<script>
+const cards=[2,3,4,5,6,7,8,9,10,'J','Q','K','A'];
+let playerScore=0;
+let botScore=0;
+let rouletteInterval=null;
+let currentNumber=0;
+
+function value(card){
+switch(card){
+case 'J': return 11;
+case 'Q': return 12;
+case 'K': return 13;
+case 'A': return 14;
+default: return card;
+}
+}
+
+function drawCards(){
+const player=cards[Math.floor(Math.random()*cards.length)];
+const bot=cards[Math.floor(Math.random()*cards.length)];
+
+document.getElementById('playerCard').textContent=player;
+document.getElementById('botCard').textContent=bot;
+
+if(value(player)>value(bot)){
+</html>
